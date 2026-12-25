@@ -1,0 +1,319 @@
+{
+  "run_timestamp_utc": "2026-12-25T14:24:57.130210+00:00",
+  "script_path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/thesis_pipeline/run_analysis.py",
+  "input_file": {
+    "path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/data/dreaddit_jamovi_streamlined_ready.csv",
+    "size_bytes": 189323,
+    "sha256": "1e681a046956f174f71980d60b7aba351cbc8042209aa02be9cb63d8c9d3f812",
+    "modified_by_script": false
+  },
+  "environment": {
+    "python_version": "3.11.15 (main, Mar  3 2026, 00:52:57) [Clang 21.0.0 (clang-2100.0.123.102)]",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "pandas": "3.1.2",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "statsmodels": "0.15.0",
+    "scikit_learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "random_seed": 20261225,
+    "bootstrap_iterations": 5000
+  },
+  "integrity_audit": {
+    "row_count": 2838,
+    "expected_row_count": 2838,
+    "row_count_matches_expected": true,
+    "column_count": 11,
+    "columns": [
+      "post_id",
+      "subreddit",
+      "cohort_group",
+      "label",
+      "word_count",
+      "absolutist_word_count",
+      "absolutist_density",
+      "lex_liwc_i",
+      "sentiment",
+      "social_karma",
+      "social_num_comments"
+    ],
+    "extra_columns": [],
+    "missing_counts_by_column": {
+      "post_id": 0,
+      "subreddit": 0,
+      "cohort_group": 0,
+      "label": 0,
+      "word_count": 0,
+      "absolutist_word_count": 0,
+      "absolutist_density": 0,
+      "lex_liwc_i": 0,
+      "sentiment": 0,
+      "social_karma": 0,
+      "social_num_comments": 0
+    },
+    "missing_pct_by_column": {
+      "post_id": 0.0,
+      "subreddit": 0.0,
+      "cohort_group": 0.0,
+      "label": 0.0,
+      "word_count": 0.0,
+      "absolutist_word_count": 0.0,
+      "absolutist_density": 0.0,
+      "lex_liwc_i": 0.0,
+      "sentiment": 0.0,
+      "social_karma": 0.0,
+      "social_num_comments": 0.0
+    },
+    "total_missing_cells": 0,
+    "unique_post_ids": 2343,
+    "duplicate_post_id_extra_rows": 495,
+    "duplicate_post_id_rows_involved": 875,
+    "duplicate_full_rows": 0,
+    "zero_inflation": {
+      "lex_liwc_i_zero_count": 158,
+      "lex_liwc_i_zero_pct": 5.57,
+      "absolutist_zero_count": 1533,
+      "absolutist_zero_pct": 54.02
+    },
+    "label_cohort_bijection": true,
+    "label_cohort_pairs": [
+      {
+        "label": 0,
+        "cohort_group": "Normal_Control"
+      },
+      {
+        "label": 1,
+        "cohort_group": "Stress"
+      }
+    ],
+    "label_cohort_crosstab": {
+      "Normal_Control": {
+        "0": 1350,
+        "1": 0
+      },
+      "Stress": {
+        "0": 0,
+        "1": 1488
+      }
+    },
+    "numeric_sanity_checks": {
+      "word_count_le_0": 0,
+      "absolutist_word_count_lt_0": 0,
+      "absolutist_density_lt_0": 0,
+      "lex_liwc_i_lt_0": 0,
+      "lex_liwc_i_gt_100": 0,
+      "social_karma_lt_0": 0,
+      "social_num_comments_lt_0": 0
+    },
+    "inferred_units": {
+      "lex_liwc_i": "percentage (0-100)",
+      "absolutist_density": "percentage (0-100)",
+      "abs_density_median_abs_diff_vs_proportion": 1.4558823529411764,
+      "abs_density_median_abs_diff_vs_pct": 0.0
+    },
+    "subreddit_counts": [
+      {
+        "subreddit": "ptsd",
+        "n": 584,
+        "n_stress": 332,
+        "n_control": 252,
+        "pct_stress": 56.85
+      },
+      {
+        "subreddit": "relationships",
+        "n": 552,
+        "n_stress": 247,
+        "n_control": 305,
+        "pct_stress": 44.75
+      },
+      {
+        "subreddit": "anxiety",
+        "n": 503,
+        "n_stress": 331,
+        "n_control": 172,
+        "pct_stress": 65.81
+      },
+      {
+        "subreddit": "domesticviolence",
+        "n": 316,
+        "n_stress": 202,
+        "n_control": 114,
+        "pct_stress": 63.92
+      },
+      {
+        "subreddit": "assistance",
+        "n": 289,
+        "n_stress": 105,
+        "n_control": 184,
+        "pct_stress": 36.33
+      },
+      {
+        "subreddit": "survivorsofabuse",
+        "n": 245,
+        "n_stress": 112,
+        "n_control": 133,
+        "pct_stress": 45.71
+      },
+      {
+        "subreddit": "homeless",
+        "n": 168,
+        "n_stress": 63,
+        "n_control": 105,
+        "pct_stress": 37.5
+      },
+      {
+        "subreddit": "almosthomeless",
+        "n": 80,
+        "n_stress": 47,
+        "n_control": 33,
+        "pct_stress": 58.75
+      },
+      {
+        "subreddit": "stress",
+        "n": 64,
+        "n_stress": 35,
+        "n_control": 29,
+        "pct_stress": 54.69
+      },
+      {
+        "subreddit": "food_pantry",
+        "n": 37,
+        "n_stress": 14,
+        "n_control": 23,
+        "pct_stress": 37.84
+      }
+    ],
+    "warnings": [
+      "Duplicate post_id rows detected: 495 extra rows (875 rows involved)."
+    ]
+  },
+  "outputs": {
+    "table1_primary_cohort": {
+      "path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/thesis_pipeline/outputs/table1_primary_cohort.csv",
+      "sha256": "65af1dd6e504d63707fcaa82e07226af1addafb0154e6e6a7c0ec62ab50daf05",
+      "size_bytes": 3748
+    },
+    "table2_subreddit_descriptives": {
+      "path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/thesis_pipeline/outputs/table2_subreddit_descriptives.csv",
+      "sha256": "82d32c542b0c27bb4db706a69304984ede16770dbfccec362daf46711974e5ff",
+      "size_bytes": 3517
+    },
+    "table2a_subreddit_kruskal_wallis": {
+      "path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/thesis_pipeline/outputs/table2a_subreddit_kruskal_wallis.csv",
+      "sha256": "2f1dd8e9a1ff7e6ad4638c3518e477c653c5fcb026d871773823e9dd6477f267",
+      "size_bytes": 481
+    },
+    "table2b_subreddit_pairwise_holm": {
+      "path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/thesis_pipeline/outputs/table2b_subreddit_pairwise_holm.csv",
+      "sha256": "38a07a3a50673eaba75d4f00df0eec4b0f6ac77f99f079b2655711027fef69b0",
+      "size_bytes": 32195
+    },
+    "table2c_within_subreddit_stress_vs_control": {
+      "path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/thesis_pipeline/outputs/table2c_within_subreddit_stress_vs_control.csv",
+      "sha256": "d36029400eae833a7784605d442cd3c11bf40d3f4dc17486011d69984093ad44",
+      "size_bytes": 12596
+    },
+    "table3a_ols_hc3_models": {
+      "path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/thesis_pipeline/outputs/table3a_ols_hc3_models.csv",
+      "sha256": "d34aefff4ce111def5c777fd72c1109ab8b196ca3cb518e0078543bd45e74771",
+      "size_bytes": 9793
+    },
+    "table3a_ols_vifs": {
+      "path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/thesis_pipeline/outputs/table3a_ols_vifs.csv",
+      "sha256": "90182f1f46b64165023a8a9e604e97b76a888609f4de03be3bfa8b03f6fef3d7",
+      "size_bytes": 205
+    },
+    "table3a_spearman_correlations": {
+      "path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/thesis_pipeline/outputs/table3a_spearman_correlations.csv",
+      "sha256": "18762974fc5e16d836e0df493aebc99e7882d8b5dd3ad1d06ca19243a688136b",
+      "size_bytes": 1079
+    },
+    "table3b_logistic_comparison": {
+      "path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/thesis_pipeline/outputs/table3b_logistic_comparison.csv",
+      "sha256": "359c6a29e3aedde4621d1f3717a279d63e785c70407c78cb5e3bdbba53942d79",
+      "size_bytes": 1383
+    },
+    "table3b_logistic_coefficients": {
+      "path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/thesis_pipeline/outputs/table3b_logistic_coefficients.csv",
+      "sha256": "d7524dc34b5b25d3d7a2703fab48d2e555dfb475bee93f0fadbb1069f2af5ce9",
+      "size_bytes": 4537
+    },
+    "table4_external_benchmark_scaffold": {
+      "path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/thesis_pipeline/outputs/table4_external_benchmark_scaffold.csv",
+      "sha256": "32898f9748f160392e7672aa7c6a9623f26369ee468de0325bae28e7fe3784c4",
+      "size_bytes": 6335
+    },
+    "depression_anxiety_benchmark_template": {
+      "path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/thesis_pipeline/outputs/depression_anxiety_benchmark_template.md",
+      "sha256": "0b118e54ca4b032828923691dfd851eb823139baceee9badc5f529a4b051caf5",
+      "size_bytes": 7458
+    },
+    "thesis_tables_summary": {
+      "path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/thesis_pipeline/outputs/thesis_tables_summary.csv",
+      "sha256": "22437adcd73c236b599f9b34fd70727e5b09429f7b80f8556371b48f91d309ee",
+      "size_bytes": 31990
+    },
+    "jamovi_verification_checklist": {
+      "path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/thesis_pipeline/outputs/jamovi_verification_checklist.md",
+      "sha256": "ef4f0c94dcfca0e36506582ba2143149452e1fdff3ccc7b413e4484c03b8929e",
+      "size_bytes": 4460
+    },
+    "fig1_liwc_i_cohorts": {
+      "path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/thesis_pipeline/outputs/fig1_liwc_i_cohorts.png",
+      "sha256": "89c780feb395e5c1d79eb74f34e51e9c9488673766a5ed38c2bee7203131bc64",
+      "size_bytes": 322343
+    },
+    "fig2_subreddit_pronouns_vs_absolutist": {
+      "path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/thesis_pipeline/outputs/fig2_subreddit_pronouns_vs_absolutist.png",
+      "sha256": "9f56aed44d832310b17be54dad1bddf7f29c36a6e8ee8004e1e9fcebf1437f27",
+      "size_bytes": 380021
+    },
+    "fig3_effect_sizes_forest": {
+      "path": "/Users/bishu/Documents/antigravity_re/psycholinguistics-thesis-and-pulse/thesis_pipeline/outputs/fig3_effect_sizes_forest.png",
+      "sha256": "9e9f8e529bab3c5e0f6c73e6f83ff8daab116bde6948d6cb061cbf0905f22e26",
+      "size_bytes": 315935
+    }
+  },
+  "regression_diagnostics": {
+    "lrt_results": [
+      {
+        "full_model": "Logit_M3_LIWC_I_Plus_Absolutist",
+        "reduced_model": "Logit_M2_Absolutist_Only",
+        "lrt_chi2": 489.37370827259156,
+        "df_diff": 1,
+        "p_value": 1.950231820784605e-108,
+        "delta_mcfadden_r2": 0.12459896771032886,
+        "delta_auc_cv5_oof": 0.19997461170848263,
+        "interpretation": "Incremental gain of adding lex_liwc_i over absolutist_density alone"
+      },
+      {
+        "full_model": "Logit_M3_LIWC_I_Plus_Absolutist",
+        "reduced_model": "Logit_M1_LIWC_I_Only",
+        "lrt_chi2": 3.8422050543435944,
+        "df_diff": 1,
+        "p_value": 0.04997775294584563,
+        "delta_mcfadden_r2": 0.0009782601218861764,
+        "delta_auc_cv5_oof": -5.6501393867036676e-05,
+        "interpretation": "Incremental gain of adding absolutist_density over lex_liwc_i alone"
+      },
+      {
+        "full_model": "Logit_M4_Full_With_LIWC_I",
+        "reduced_model": "Logit_M5_Full_Without_LIWC_I",
+        "lrt_chi2": 413.4549758121889,
+        "df_diff": 1,
+        "p_value": 6.487458134626681e-92,
+        "delta_mcfadden_r2": 0.10526937248578594,
+        "delta_auc_cv5_oof": 0.07989346873755498,
+        "interpretation": "Incremental gain of adding lex_liwc_i over ALL covariates"
+      }
+    ],
+    "m1_vs_m2_auc_bootstrap": {
+      "delta_auc_oof_m1_minus_m2": 0.20003111310234967,
+      "ci_low": 0.1716305541310433,
+      "ci_high": 0.2286493335854221,
+      "p_boot_two_sided": 0.0
+    },
+    "complete_case_n": 2838
+  }
+}
