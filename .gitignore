@@ -17,6 +17,6 @@ __pycache__/
 !data/dreaddit_jamovi_streamlined_ready.csv
 !thesis_pipeline/outputs/thesis_tables_summary.csv
 
-# Local Streamlit / matplotlib caches
-.streamlit/
+# Local Streamlit secrets & matplotlib caches (keep .streamlit/config.toml tracked!)
+.streamlit/secrets.toml
 .matplotlib/

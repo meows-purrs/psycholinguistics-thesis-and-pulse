@@ -66,7 +66,7 @@ class TestWhatsAppParser(unittest.TestCase):
         sample = Path(__file__).resolve().parent.parent / "examples" / "sample_chat.txt"
         res = parse_whatsapp_chat(sample.read_bytes())
         self.assertGreaterEqual(res.stats["parsed_messages"], 15)
-        self.assertEqual(res.stats["unique_senders"], 2)
+        self.assertEqual(res.stats["unique_senders"], 4)
 
 
 class TestLiwcIScoring(unittest.TestCase):

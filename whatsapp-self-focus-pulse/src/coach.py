@@ -9,6 +9,7 @@ Strict privacy contract:
 
 from __future__ import annotations
 
+import json
 from typing import Any, Dict, Tuple
 
 import requests
@@ -148,3 +149,119 @@ def generate_nudge(
         pass
 
     return rule_based_fallback(payload_metrics), "offline-rule-based-fallback", payload_metrics
+
+
+def build_narrator_payload(members: list, group_scores: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Aggregate-only payload for the optional plain-English narrator.
+
+    Keeps nicknames and 0–10 scores. Drops sender names, message text, signature
+    words, and any other extra fields a caller might have attached.
+    """
+    safe_members = []
+    for index, member in enumerate(members):
+        scores = member.get("scores") if isinstance(member, dict) else None
+        safe_scores = {}
+        if isinstance(scores, dict):
+            for key in (
+                "self_focus",
+                "group_glue",
+                "curiosity",
+                "hype_laughs",
+                "night_owl",
+                "chat_footprint",
+            ):
+                safe_scores[key] = scores.get(key)
+        safe_members.append({
+            "id": index,
+            "nickname": str(member.get("nickname") or "Member") if isinstance(member, dict) else "Member",
+            "scores": safe_scores,
+            "peak_hour_label": member.get("peak_hour_label") if isinstance(member, dict) else None,
+            "avg_words_per_msg": member.get("avg_words_per_msg") if isinstance(member, dict) else None,
+        })
+    safe_group = {}
+    for key in ("self_focus", "group_glue", "curiosity", "hype_laughs", "night_owl", "chat_footprint"):
+        if isinstance(group_scores, dict):
+            safe_group[key] = group_scores.get(key)
+    return {
+        "disclaimer": "Aggregate scores only. No chat text, names, or links.",
+        "group_scores": safe_group,
+        "members": safe_members,
+    }
+
+
+def _extract_narrator_summaries(text: str, expected: int) -> list:
+    """Pull `{id, summary}` objects out of a model response. Empty if unusable."""
+    if not text or expected <= 0:
+        return []
+    start = text.find("[")
+    end = text.rfind("]")
+    if start < 0 or end <= start:
+        return []
+    try:
+        parsed = json.loads(text[start:end + 1])
+    except json.JSONDecodeError:
+        return []
+    if not isinstance(parsed, list):
+        return []
+    by_id = {}
+    for item in parsed:
+        if not isinstance(item, dict):
+            continue
+        summary = str(item.get("summary") or "").strip()
+        if not summary:
+            continue
+        try:
+            idx = int(item.get("id"))
+        except (TypeError, ValueError):
+            continue
+        if 0 <= idx < expected:
+            by_id[idx] = summary
+    if len(by_id) != expected:
+        return []
+    return [by_id[i] for i in range(expected)]
+
+
+def generate_plain_summaries(
+    members: list,
+    group_scores: Dict[str, Any],
+    rule_summaries: list,
+    ollama_url: str = DEFAULT_OLLAMA_URL,
+    model: str = "llama3.2",
+    timeout_s: int = 20,
+) -> Tuple[list, str, Dict[str, Any]]:
+    """
+    Ask local Ollama for 2-sentence card summaries using scores only.
+
+    Falls back to the provided rule-based sentences when Ollama is offline or
+    the reply cannot be parsed. Raw chat text is never sent.
+    """
+    payload = build_narrator_payload(members, group_scores)
+    prompt = (
+        "You write short, warm, plain-English descriptions of group-chat style.\n"
+        "Use ONLY the JSON scores below. Do not invent quotes, names, or events.\n"
+        "Never diagnose anyone or mention depression, anxiety, or medicine.\n"
+        "A self-focus score of 10 only means personal framing, not a problem.\n"
+        "Return a JSON array only, one object per member: "
+        '{"id": number, "summary": "exactly two sentences"}.\n\n'
+        f"{json.dumps(payload)}"
+    )
+    try:
+        resp = requests.post(
+            ollama_url,
+            json={
+                "model": model,
+                "prompt": prompt,
+                "stream": False,
+                "options": {"temperature": 0.4, "num_predict": 700},
+            },
+            timeout=timeout_s,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        parsed = _extract_narrator_summaries(str(data.get("response", "")), len(rule_summaries))
+        if parsed:
+            return parsed, f"local-ollama:{model}", payload
+    except (requests.RequestException, ValueError, KeyError):
+        pass
+    return list(rule_summaries), "offline-rule-based-fallback", payload
